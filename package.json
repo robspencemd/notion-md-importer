@@ -1,0 +1,58 @@
+{
+  "name": "notion-md-importer",
+  "version": "0.1.0",
+  "description": "Windows-first desktop app and CLI for importing a local Markdown folder tree into Notion.",
+  "type": "commonjs",
+  "main": "dist/electron/main.js",
+  "bin": {
+    "notion-md-importer": "dist/cli/index.js"
+  },
+  "scripts": {
+    "clean": "powershell -Command \"if (Test-Path dist) { Remove-Item -Recurse -Force dist }\"",
+    "build": "npm run clean && tsc -p tsconfig.json && node scripts/copy-assets.mjs",
+    "dev:cli": "tsx src/cli/index.ts",
+    "start:cli": "node dist/cli/index.js",
+    "start:electron": "npm run build && electron .",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "package:win": "npm run build && electron-builder --win nsis"
+  },
+  "engines": {
+    "node": ">=20.12.0"
+  },
+  "dependencies": {
+    "@notionhq/client": "^5.11.1",
+    "commander": "^12.1.0",
+    "dotenv": "^16.4.5",
+    "electron-store": "^8.2.0",
+    "mime-types": "^2.1.35"
+  },
+  "devDependencies": {
+    "@types/mime-types": "^2.1.4",
+    "@types/node": "^22.10.2",
+    "electron": "^35.0.0",
+    "electron-builder": "^25.1.8",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  },
+  "build": {
+    "appId": "com.example.notionmdimporter",
+    "productName": "Notion Markdown Importer",
+    "files": [
+      "dist/**/*",
+      "package.json",
+      ".env.example",
+      "README.md",
+      "sample-data/**/*"
+    ],
+    "directories": {
+      "buildResources": "build"
+    },
+    "win": {
+      "target": [
+        "nsis"
+      ]
+    }
+  }
+}

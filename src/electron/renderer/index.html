@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Notion Markdown Importer</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="hero">
+        <p class="eyebrow">Windows-first Notion importer</p>
+        <h1>Import Markdown files into a Notion data source using its default template.</h1>
+        <p class="hero-copy">
+          Each Markdown file becomes a database row, metadata is mapped to row properties, and images are uploaded for inline embeds and cover assignment.
+        </p>
+      </section>
+
+      <section class="panel">
+        <div class="field-row">
+          <label for="rootDir">Root folder</label>
+          <div class="inline-field">
+            <input id="rootDir" type="text" placeholder="C:\Docs\MyWiki" />
+            <button id="pickFolder" type="button">Browse</button>
+          </div>
+        </div>
+
+        <div class="field-row">
+          <label for="parentPageId">Target data source ID</label>
+          <input id="parentPageId" type="text" placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx" />
+        </div>
+
+        <div class="field-row">
+          <label for="apiKey">Notion API key</label>
+          <input id="apiKey" type="password" placeholder="Leave blank to use NOTION_API_KEY" />
+        </div>
+
+        <div class="checkbox-row">
+          <label class="checkbox">
+            <input id="dryRun" type="checkbox" />
+            <span>Dry run only</span>
+          </label>
+          <label class="checkbox">
+            <input id="reuseState" type="checkbox" />
+            <span>Reuse previous state</span>
+          </label>
+        </div>
+
+        <div class="actions">
+          <button id="runImport" type="button">Import to Notion</button>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <h2>Progress log</h2>
+          <span id="statusBadge" class="status-badge">Idle</span>
+        </div>
+        <pre id="logOutput" class="log-output"></pre>
+      </section>
+
+      <section class="panel">
+        <h2>Summary</h2>
+        <pre id="summaryOutput" class="summary-output">No import run yet.</pre>
+      </section>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
